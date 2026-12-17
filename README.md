@@ -19,7 +19,17 @@
 | Yuva | PCIe 3.0 x4 |
 | Ad | ᚺᛟᛊᛟᚾ `hoson` |
 
-Seikilos şarkısının ilk dizesinden: *Ὅσον ζῇς, φαίνου*, "yaşadıkça parla". **hoson** = "yaşadıkça".
+## ᛟ Adın anlamı · Name meaning
+
+Üç depo da adını **Seikilos Yazıtı**'ndan alır. Bu mezar taşı Aydın'da, antik Tralleis yakınında bulundu. Üzerinde, notalarıyla birlikte günümüze tam olarak ulaşmış en eski şarkı yazılıdır (yaklaşık MS 1. yüzyıl). Şarkının ilk dizesi **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*): "yaşadıkça parla".
+
+| Depo | Sözcük | Anlamı | İçerik |
+|---|---|---|---|
+| [seikilos-gpu-bench](https://github.com/threnosgames/seikilos-gpu-bench) | Seikilos | taşı yazdıran kişinin adı | GPU ölçüm ve kanıt denetimi araçları |
+| [phainou-rtx3090-unlock](https://github.com/threnosgames/phainou-rtx3090-unlock) | φαίνου · phainou | "parla" | RTX 3090, güçlü kart |
+| **hoson-rtx3060-unlock** ← | ὅσον · hoson | "yaşadıkça, süresince" | RTX 3060 |
+
+Ad bir kayıt düzenini anlatır: ölçülen, yazıya geçen ve kalan.
 
 ## ᚢ Tensor kilidi
 
@@ -35,7 +45,7 @@ Seikilos şarkısının ilk dizesinden: *Ὅσον ζῇς, φαίνου*, "yaş
 
 İki kart birlikte (9 Ara 2026, v2.2.1): asıl yollar ×1,87–2,10, kontroller düz.
 
-⌬ Kanıt JSON dosyaları ve denetim aracı: [seikilos](https://github.com/threnosgames/seikilos) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
+⌬ Kanıt JSON dosyaları ve denetim aracı: [seikilos](https://github.com/threnosgames/seikilos-gpu-bench) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
 
 ### Nasıl
 
@@ -78,12 +88,12 @@ Değerler yük altındaki son 60 saniyenin ortalamasıdır. Ham kayıtlar: `meas
 
 ## ᛗ İlgili depolar
 
-- [seikilos](https://github.com/threnosgames/seikilos): GEMM kanıt denetçisi ve ortak araçlar
-- [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou): RTX 3090 düğümü
+- [seikilos](https://github.com/threnosgames/seikilos-gpu-bench): GEMM kanıt denetçisi ve ortak araçlar
+- [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock): RTX 3090 düğümü
 
 ## § Lisans
 
 MIT, bkz. [LICENSE](LICENSE). nv-uefi-unlocker ayrı bir projedir (GPL-2.0), bu depoda yoktur.
 
 ---
-**Threnos Games** · ᚺᛟᛊᛟᚾ · github.com/threnosgames/hoson
+**Threnos Games** · ᚺᛟᛊᛟᚾ · github.com/threnosgames/hoson-rtx3060-unlock

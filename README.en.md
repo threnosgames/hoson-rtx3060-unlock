@@ -19,7 +19,17 @@
 | Slot | PCIe 3.0 x4 |
 | Name | ᚺᛟᛊᛟᚾ `hoson` |
 
-From the first line of the Seikilos song: *Ὅσον ζῇς, φαίνου*, "while you live, shine". **hoson** = "while you live".
+## ᛟ Name meaning
+
+All three repositories take their names from the **Seikilos epitaph**. This tombstone was found in Aydın, near ancient Tralles. It carries the oldest complete surviving song with its musical notation (c. 1st century AD). The first line of the song is **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*): "while you live, shine".
+
+| Repository | Word | Meaning | Contents |
+|---|---|---|---|
+| [seikilos-gpu-bench](https://github.com/threnosgames/seikilos-gpu-bench) | Seikilos | the man who had the stone inscribed | GPU measurement and evidence audit tools |
+| [phainou-rtx3090-unlock](https://github.com/threnosgames/phainou-rtx3090-unlock) | φαίνου · phainou | "shine" | RTX 3090, the stronger card |
+| **hoson-rtx3060-unlock** ← | ὅσον · hoson | "while, as long as" | RTX 3060 |
+
+The names describe a record: measured, written down, kept.
 
 ## ᚢ Tensor unlock
 
@@ -35,7 +45,7 @@ From the first line of the Seikilos song: *Ὅσον ζῇς, φαίνου*, "wh
 
 Both cards together (9 Dec 2026, v2.2.1): primary paths ×1.87–2.10, controls flat.
 
-⌬ Evidence JSON files and the audit tool: [seikilos](https://github.com/threnosgames/seikilos) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
+⌬ Evidence JSON files and the audit tool: [seikilos](https://github.com/threnosgames/seikilos-gpu-bench) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
 
 ### How
 
@@ -78,12 +88,12 @@ vs 170 W: −5 % FPS, −20 W, −7 °C.
 
 ## ᛗ Related repositories
 
-- [seikilos](https://github.com/threnosgames/seikilos): GEMM evidence auditor and shared tools
-- [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou): RTX 3090 node
+- [seikilos](https://github.com/threnosgames/seikilos-gpu-bench): GEMM evidence auditor and shared tools
+- [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock): RTX 3090 node
 
 ## § License
 
 MIT, see [LICENSE](LICENSE). nv-uefi-unlocker is a separate project (GPL-2.0) and is not in this repository.
 
 ---
-**Threnos Games** · ᚺᛟᛊᛟᚾ · github.com/threnosgames/hoson
+**Threnos Games** · ᚺᛟᛊᛟᚾ · github.com/threnosgames/hoson-rtx3060-unlock
