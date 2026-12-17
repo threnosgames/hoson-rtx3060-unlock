@@ -1,0 +1,89 @@
+<!-- hoson · Threnos Games -->
+```
+ᚺ ᛟ ᛊ ᛟ ᚾ   ░▒▓  h o s o n  ▓▒░   Threnos Games
+ᚺᛟᛊᛟᚾ ░ ᚢ ░ ᚢᚡ ░ ⚡ ♨ ≋ ◴ ▓ ⟁ ↺ ⌬ ░ 1 0 1 1 ░ GA106 ░ 0 1 1 0
+```
+
+# ᚺᛟᛊᛟᚾ ░ hoson
+
+**Threnos Games** · Tensor unlock, undervolt and evidence for RTX 3060 (GA106)
+
+**ᛚ Language:** [Türkçe](README.md) · English (this page) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)
+
+## ᛊ Identity
+
+| | |
+|---|---|
+| Card | MSI NVIDIA GeForce RTX 3060 (12 GB) |
+| Chip | GA106 |
+| Slot | PCIe 3.0 x4 |
+| Name | ᚺᛟᛊᛟᚾ `hoson` |
+
+From the first line of the Seikilos song: *Ὅσον ζῇς, φαίνου*, "while you live, shine". **hoson** = "while you live".
+
+## ᚢ Tensor unlock
+
+| Path | Role | Stock | Unlocked | Ratio |
+|---|---|---:|---:|---:|
+| fp16_fp32acc | primary | 25.83 | 44.81 | ×1.73 |
+| bf16_fp32acc | primary | 25.57 | 49.37 | ×1.93 |
+| tf32 | primary | 12.26 | 25.08 | ×2.05 |
+| fp16_fp16acc | ⟁ control | 47.89 | 48.58 | ×1.01 |
+| fp32 | ⟁ control | 7.85 | 8.00 | ×1.02 |
+
+✓ Verdict: **discriminative: YES**, control paths flat. Tool: nv-uefi-unlocker v2.1.11 / v2.2.1. Date: 2026-10-31 → 2026-11-13. Measurement: cuBLAS GEMM, 4096³ (stock 300 iterations, unlocked 30; seikilos reports this protocol difference as a warning), median TFLOPS.
+
+Both cards together (9 Dec 2026, v2.2.1): primary paths ×1.87–2.10, controls flat.
+
+⌬ Evidence JSON files and the audit tool: [seikilos](https://github.com/threnosgames/seikilos) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
+
+### How
+
+1. ⌬ Read-only hardware report: seikilos `tools/measure/DONANIM_KONTROLU.cmd`.
+2. ▓ Stock measurement: seikilos `tools/measure/benchmark_baseline.py`.
+3. ᚢ Prepare the official nv-uefi-unlocker release on a USB stick as its own documentation describes; confirm from the USB stick at boot.
+4. ▓ Measure again with the same script and protocol.
+5. ✓ Compare with `python -m seikilos compare`. If the control paths are not flat, the result is rejected.
+
+### ⚠ Know before you try
+
+- ↺ **Not persistent.** Nothing is written to the VBIOS. Repeat on every cold boot. Booting without USB, or sleep (S3), returns to stock.
+- ⚠ The gain appears only in **FP32-accumulate Tensor** work. Games gain **nothing**.
+- ⚠ One attempt to automate boot without USB crashed with `VIDEO_TDR_FAILURE (0x116)`. Recommended: manual boot from USB.
+- ⊘ This repository contains **no** NVIDIA firmware files, unlocker binaries or machine-specific boot backups.
+- § Use at your own risk. Check your warranty terms.
+
+## ᚢᚡ Undervolt profile
+
+| Profile | ⟁ Curve | ⚡ Power | ≋ Fan |
+|---|---|---|---|
+| `hoson-uv-v1` | stock curve +100 MHz, 1800 MHz cap (~950 mV) | 88 % = 149.6 W | untouched (FanControl) |
+
+`profiles/hoson-uv-v1.cfg` is an MSI Afterburner `[Profile4]` section (fan fields empty). `profiles/hoson-uv-v1_vf.csv` is the same curve in readable form. Apply and rollback scripts: seikilos `tools/tuning/`.
+
+## ⌬ Measurements (14 Dec 2026)
+
+| Setting | ▓ Load | ♨ max °C | ⚡ W | ◴ MHz | FurMark FPS |
+|---|---|---:|---:|---:|---:|
+| stock 170 W | FurMark | 67 | 170 | 1520 | — |
+| v1 170 W | FurMark | 64 | 170 | 1594 | 117 |
+| v1 160 W | FurMark | 61 | 160 | 1551 | — |
+| **hoson-uv-v1** | FurMark | 57 | 150 | 1501 | 111 |
+
+Values are averages of the last 60 s under load. Raw logs: `measurements/raw/`.
+
+vs 170 W: −5 % FPS, −20 W, −7 °C.
+
+⚠ Every card is different. Check stability and temperature on your own card first.
+
+## ᛗ Related repositories
+
+- [seikilos](https://github.com/threnosgames/seikilos): GEMM evidence auditor and shared tools
+- [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou): RTX 3090 node
+
+## § License
+
+MIT, see [LICENSE](LICENSE). nv-uefi-unlocker is a separate project (GPL-2.0) and is not in this repository.
+
+---
+**Threnos Games** · ᚺᛟᛊᛟᚾ · github.com/threnosgames/hoson

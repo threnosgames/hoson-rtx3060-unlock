@@ -1,0 +1,6 @@
+node,profile,scenario,load_samples,temp_max_C,temp_last60_C,power_last60_W,clock_last60_MHz,furmark_fps,raw_file
+hoson,stock 170 W,"FurMark 2 Vulkan, soguk baslangic",594,67,67.0,170,1520,-,hoson__tek_hoson.csv
+hoson,"v0 (nvidia-smi 150 W, 1800 MHz tavan)",FurMark 2 Vulkan,247,57,56.7,150,1423,-,hoson__UV_hoson.csv
+hoson,v1 egri 150 W (secilen),FurMark 2 Vulkan 3 dk,165,57,56.1,150,1501,111,hoson__tarama_hoson_egri_150W.csv
+hoson,v1 egri 160 W,FurMark 2 Vulkan 3 dk,162,61,60.8,160,1551,-,hoson__tarama_hoson_egri_160W.csv
+hoson,v1 egri 170 W,FurMark 2 Vulkan 3 dk,165,64,64.0,170,1594,117,hoson__tarama_hoson_egri_170W.csv
