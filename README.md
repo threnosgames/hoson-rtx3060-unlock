@@ -35,15 +35,17 @@ Ad bir kayıt düzenini anlatır: ölçülen, yazıya geçen ve kalan.
 
 | Yol | Rol | Stok | Kilitsiz | Oran |
 |---|---|---:|---:|---:|
-| fp16_fp32acc | asıl | 25,83 | 44,81 | ×1,73 |
-| bf16_fp32acc | asıl | 25,57 | 49,37 | ×1,93 |
-| tf32 | asıl | 12,26 | 25,08 | ×2,05 |
-| fp16_fp16acc | ⟁ kontrol | 47,89 | 48,58 | ×1,01 |
-| fp32 | ⟁ kontrol | 7,85 | 8,00 | ×1,02 |
+| fp16_fp32acc | asıl | 27,50–27,54 | 44,81 | ×1,63 |
+| bf16_fp32acc | asıl | 27,48–27,49 | 49,37 | ×1,80 |
+| tf32 | asıl | — | 25,08 | eşleşen stok yok |
+| fp16_fp16acc | ⟁ kontrol | 47,04–48,43 | 48,58 | ×1,00–1,03 |
+| fp32 | ⟁ kontrol | 7,82–7,83 | 8,00 | ×1,02 |
 
-✓ Hüküm: **ayırt edici: EVET**, kontrol yolları düz. Araç: nv-uefi-unlocker v2.1.11 / v2.2.1. Tarih: 2026-10-31 → 2026-11-13. Ölçüm: cuBLAS GEMM, 4096³ (stok 300 tur, kilitsiz 30 tur; seikilos bu protokol farkını uyarı olarak yazar), medyan TFLOPS.
+✓ Hüküm: **ayırt edici: EVET**, kontrol yolları düz. Araç: nv-uefi-unlocker v2.1.11. Tarih: 2026-10-28 (iki stok koşusu) → 2026-11-13. Ölçüm: cuBLAS GEMM, 4096³, iki tarafta da 5 ısınma + 30 ölçüm turu, medyan TFLOPS.
 
-İki kart birlikte (9 Ara 2026, v2.2.1): asıl yollar ×1,87–2,10, kontroller düz.
+⚠ Daha önce yayımlanan TF32 ×2,05–2,10 oranı geri çekildi: stok tarafı 300 tur, kilitsiz taraf 30 turla ölçülmüştü. Aynı protokolde TF32 stok ölçümü yok. [Düzeltme notu](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238#issuecomment-6890508481)
+
+İki kart birlikte (9 Ara 2026, v2.2.1): asıl yollar ×1,87–2,10, kontroller düz. Bu oranın stok referansı Ekim'de başka sürücüyle (621.01) ölçüldü, bu yüzden yalnız gösterge değeridir.
 
 ⌬ Kanıt JSON dosyaları ve denetim aracı: [seikilos](https://github.com/threnosgames/seikilos-gpu-bench) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
 

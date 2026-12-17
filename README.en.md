@@ -35,15 +35,17 @@ The names describe a record: measured, written down, kept.
 
 | Path | Role | Stock | Unlocked | Ratio |
 |---|---|---:|---:|---:|
-| fp16_fp32acc | primary | 25.83 | 44.81 | ×1.73 |
-| bf16_fp32acc | primary | 25.57 | 49.37 | ×1.93 |
-| tf32 | primary | 12.26 | 25.08 | ×2.05 |
-| fp16_fp16acc | ⟁ control | 47.89 | 48.58 | ×1.01 |
-| fp32 | ⟁ control | 7.85 | 8.00 | ×1.02 |
+| fp16_fp32acc | primary | 27.50–27.54 | 44.81 | ×1.63 |
+| bf16_fp32acc | primary | 27.48–27.49 | 49.37 | ×1.80 |
+| tf32 | primary | — | 25.08 | no matched stock |
+| fp16_fp16acc | ⟁ control | 47.04–48.43 | 48.58 | ×1.00–1.03 |
+| fp32 | ⟁ control | 7.82–7.83 | 8.00 | ×1.02 |
 
-✓ Verdict: **discriminative: YES**, control paths flat. Tool: nv-uefi-unlocker v2.1.11 / v2.2.1. Date: 2026-10-31 → 2026-11-13. Measurement: cuBLAS GEMM, 4096³ (stock 300 iterations, unlocked 30; seikilos reports this protocol difference as a warning), median TFLOPS.
+✓ Verdict: **discriminative: YES**, control paths flat. Tool: nv-uefi-unlocker v2.1.11. Date: 2026-10-28 (two stock runs) → 2026-11-13. Measurement: cuBLAS GEMM, 4096³, 5 warmup + 30 timed iterations on both sides, median TFLOPS.
 
-Both cards together (9 Dec 2026, v2.2.1): primary paths ×1.87–2.10, controls flat.
+⚠ The earlier TF32 ×2.05–2.10 ratio is withdrawn: its stock side used 300 iterations and the unlocked side 30. There is no TF32 stock run at the matched protocol. [Correction note](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238#issuecomment-6890508481)
+
+Both cards together (9 Dec 2026, v2.2.1): primary paths ×1.87–2.10, controls flat. The stock reference for these ratios was measured in October with another driver (621.01), so treat them as indicative only.
 
 ⌬ Evidence JSON files and the audit tool: [seikilos](https://github.com/threnosgames/seikilos-gpu-bench) (`fixtures/stock.json, fixtures/unlocked.json, fixtures/hoson-ikikart/`).
 
