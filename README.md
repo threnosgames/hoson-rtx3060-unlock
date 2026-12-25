@@ -10,6 +10,38 @@
 
 **ᛚ Dil:** Türkçe (bu sayfa) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)
 
+## ⌗ Anakart farkı · B360 / B760
+
+Bu depodaki yöntem iki anakartta denendi. Tabloda iki anakartta da resmî nv-uefi-unlocker v2.2.1 var; değişen anakart ayarı ve yuva hızı. Aşağıdaki eski bölümler değiştirilmedi; oradaki ilk ölçüm (v2.1.11) başka bir kurulumda yapıldı, B360 kaydı "iki kart birlikte (9 Ara 2026)" satırıdır.
+
+|  | ASUS TUF B360-PRO GAMING | MSI PRO B760-P WIFI DDR4 (MS-7D98, BIOS 1.G0) |
+|---|---|---|
+| Secure Boot | zaten kapalıydı | açıktı, BIOS’tan kapatıldı |
+| Yuva | PCIe 3.0 x4 | PCIe 4.0 x4 |
+| Açılış menüsü | F8 → USB | F11 → USB |
+| Onay | 30 saniye içinde Space ya da Enter | aynı |
+| Sonuç | kilit açıldı (aşağıdaki bölüm) | kilit açıldı (25 Ara 2026) |
+
+### B760 ölçümü (25 Ara 2026)
+
+| Yol | Rol | Kilitli | Kilitsiz | Oran |
+|---|---|---:|---:|---:|
+| fp16_fp32acc | asıl | 26,17 | 48,28 | ×1,84 |
+| bf16_fp32acc | asıl | 26,05 | 49,38 | ×1,90 |
+| tf32 | asıl | 13,30 | 25,62 | ×1,93 |
+| fp16_fp16acc | ⟁ kontrol | 47,53 | 47,46 | ×1,00 |
+| fp32 | ⟁ kontrol | 8,18 | 8,17 | ×1,00 |
+
+✓ `seikilos compare` hükmü: **ayırt edici: EVET**. Aynı kart, sürücü (610.88), betik ve protokol: cuBLAS GEMM, 4096³, 10 ısınma + 100 ölçüm turu, medyan TFLOPS. Bu tur sayısı eski B360 ölçümünden farklı; iki tablonun oranlarını birebir karşılaştırma.
+
+- Yalnız Secure Boot’u kapatmak yetmedi: normal açılışta iki kart da kilitli kaldı.
+- Onay ekranında 30 saniye tuşa basılmayınca program hiçbir şey yazmadan Windows’a geçti; kartlar kilitli kaldı.
+- Aynı USB açılışında RTX 3090 ve RTX 3060 birlikte açıldı (2 kart denendi, 0 atlandı).
+- Undervolt profili bu anakartta yeniden ölçülmedi. Uyku sonrası da denenmedi.
+- Secure Boot’u kapatmadan önce BitLocker kurtarma anahtarını ve Secure Boot isteyen oyunları kontrol et.
+
+⌬ Ham kanıt: [`measurements/board-msi-b760/locked.json`](measurements/board-msi-b760/locked.json), [`measurements/board-msi-b760/unlocked.json`](measurements/board-msi-b760/unlocked.json)
+
 ## ᛊ Kimlik
 
 | | |

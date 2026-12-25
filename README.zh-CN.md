@@ -10,6 +10,38 @@
 
 **ᛚ 语言:** [Türkçe](README.md) · [English](README.en.md) · 简体中文（本页） · [Русский](README.ru.md)
 
+## ⌗ 主板差异 · B360 / B760
+
+本仓库的方法已在两块主板上试过。表中两块主板都使用官方 nv-uefi-unlocker v2.2.1；不同的是主板设置和插槽速度。下方较早的章节未作改动；其中第一次测量（v2.1.11）来自另一套平台，B360 的记录是“双卡同时解锁（2026 年 12 月 9 日）”那一行。
+
+|  | ASUS TUF B360-PRO GAMING | MSI PRO B760-P WIFI DDR4（MS-7D98，BIOS 1.G0） |
+|---|---|---|
+| Secure Boot | 原本已关闭 | 原本开启，已在 BIOS 中关闭 |
+| 插槽 | PCIe 3.0 x4 | PCIe 4.0 x4 |
+| 启动菜单 | F8 → U 盘 | F11 → U 盘 |
+| 确认 | 30 秒内按 Space 或 Enter | 相同 |
+| 结果 | 已解锁（见下方章节） | 已解锁（2026 年 12 月 25 日） |
+
+### B760 测量（2026 年 12 月 25 日）
+
+| 路径 | 角色 | 锁定 | 解锁 | 比值 |
+|---|---|---:|---:|---:|
+| fp16_fp32acc | 主要 | 26.17 | 48.28 | ×1.84 |
+| bf16_fp32acc | 主要 | 26.05 | 49.38 | ×1.90 |
+| tf32 | 主要 | 13.30 | 25.62 | ×1.93 |
+| fp16_fp16acc | ⟁ 对照 | 47.53 | 47.46 | ×1.00 |
+| fp32 | ⟁ 对照 | 8.18 | 8.17 | ×1.00 |
+
+✓ `seikilos compare` 结论：**能有效区分：是**。显卡、驱动（610.88）、脚本和协议均相同：cuBLAS GEMM，4096³，10 次预热 + 100 次测量，TFLOPS 中位数。迭代次数与较早的 B360 测量不同，请勿将两张表的比值直接一一对比。
+
+- 仅关闭 Secure Boot 并不够：正常启动后两张卡仍处于锁定状态。
+- 在确认界面 30 秒内没有按键时，程序未写入任何内容便进入 Windows，显卡保持锁定。
+- RTX 3090 和 RTX 3060 在同一次 U 盘启动中一起解锁（尝试 2 张，跳过 0 张）。
+- 降压配置尚未在这块主板上重新测量，睡眠后的情况也未测试。
+- 关闭 Secure Boot 之前，请确认 BitLocker 恢复密钥，以及是否有游戏要求开启 Secure Boot。
+
+⌬ 原始证据: [`measurements/board-msi-b760/locked.json`](measurements/board-msi-b760/locked.json), [`measurements/board-msi-b760/unlocked.json`](measurements/board-msi-b760/unlocked.json)
+
 ## ᛊ 基本信息
 
 | | |
